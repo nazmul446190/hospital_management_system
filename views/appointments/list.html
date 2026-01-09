@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Appointments</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="container">
+  <h2>Appointments</h2>
+  <ul id="list"></ul>
+  <a href="/appointments/add">➕ Add Appointment</a><br><br>
+   <a href="/">Back to home</a>
+</div>
+
+<script>
+fetch("/appointments/data")
+  .then(r => r.json())
+  .then(data => {
+    const ul = document.getElementById("list");
+    data.appointments.forEach((a, i) => {
+      ul.innerHTML += `
+        <li>
+          ${a.date} | ${a.patient} → ${a.doctor}
+          <span class="actions">
+            <a href="/appointments/edit/${i}">Edit</a>
+            <a href="/appointments/delete/${i}">Cancel</a>
+          </span>
+        </li>`;
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Doctors</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="container">
+  <h2>Doctors</h2>
+  <ul id="list"></ul>
+  <a href="/doctors/add">➕ Add Doctor</a><br><br>
+  <a href="/">Back to home</a>
+
+</div>
+
+<script>
+fetch("/doctors/data")
+  .then(r => r.json())
+  .then(data => {
+    const ul = document.getElementById("list");
+    data.forEach((d, i) => {
+      ul.innerHTML += `
+        <li>
+          ${d.name} - ${d.specialist}
+          <span class="actions">
+            <a href="/doctors/edit/${i}">Edit</a>
+            <a href="/doctors/delete/${i}">Delete</a>
+          </span>
+        </li>`;
+    });
+  });
+</script>
+</body>
+</html>
